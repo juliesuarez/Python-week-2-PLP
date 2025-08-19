@@ -21,12 +21,11 @@ print('File input.txt updated successfully.')
 print(f'Word count: {word_count}')
 input_file.close()
 
-# handle exceptions while reading input.txt-try to rename the file to input1.txt and run the code below while the one above is commented out
+#Ask the user for a filename and handle errors if it doesn’t exist or can’t be read.
 try:
-    input_file = open('input.txt', 'r', encoding='utf-8')
+    input_file = open('output.txt', 'r', encoding='utf-8')
     content = input_file.read()
     word_count = len(content.split())
-    print(f'Content of input.txt:\n{content}')
-    input_file.close()
+    print(content)
 except FileNotFoundError:
-    print("The file input.txt does not exist. Please create it first.")
+    print("The file 'output.txt' does not exist.Please create it first.")
